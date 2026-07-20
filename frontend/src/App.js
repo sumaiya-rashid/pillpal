@@ -1,50 +1,65 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
-import { getMedications, addMedication, deleteMedication } from "./api";
-import MedicationList from "./components/MedicationList";
+
 import MedicationForm from "./components/MedicationForm";
+import MedicationList from "./components/MedicationList";
+
+import {
+  getMedications,
+  addMedication,
+  deleteMedication,
+} from "./api";
 
 function App() {
   const [medications, setMedications] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchMeds();
+    fetchMedications();
   }, []);
 
-  const fetchMeds = async () => {
+  const fetchMedications = async () => {
     try {
-      setLoading(true);
       const data = await getMedications();
       setMedications(data);
-    } catch (err) {
-      setError("Could not load medications.");
-    } finally {
-      setLoading(false);
+    } catch (error) {
+      console.log(error);
     }
   };
 
-  const handleAdd = async (med) => {
-    const newMed = await addMedication(med);
-    setMedications([...medications, newMed]);
+  const handleAdd = async (medication) => {
+    try {
+      const newMedication = await addMedication(medication);
+
+      setMedications([...medications, newMedication]);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const handleDelete = async (id) => {
-    await deleteMedication(id);
-    setMedications(medications.filter((m) => m.id !== id));
+    try {
+      await deleteMedication(id);
+
+      setMedications(
+        medications.filter((med) => med.id !== id)
+      );
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
     <div className="App">
-      <h1>PillPal</h1>
+      <h1>💊 PillPal</h1>
+
+      <p>Never miss a dose again.</p>
 
       <MedicationForm onAdd={handleAdd} />
 
-      {loading && <p>Loading medications...</p>}
-      {error && <p className="error">{error}</p>}
-
-      <MedicationList medications={medications} onDelete={handleDelete} />
+      <MedicationList
+        medications={medications}
+        onDelete={handleDelete}
+      />
     </div>
   );
 }

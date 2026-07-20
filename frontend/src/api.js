@@ -1,25 +1,27 @@
-const API_URL = "http://10.201.151.125:8000";  // Django backend host:port
+const API_URL = "http://127.0.0.1:8000/api";
 
 export async function getMedications() {
   const response = await fetch(`${API_URL}/medications/`);
-  if (!response.ok) throw new Error("Failed to fetch medications");
+
   return response.json();
 }
 
-export async function addMedication(med) {
+export async function addMedication(medication) {
   const response = await fetch(`${API_URL}/medications/`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(med),
+
+    headers: {
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify(medication),
   });
-  if (!response.ok) throw new Error("Failed to add medication");
+
   return response.json();
 }
 
 export async function deleteMedication(id) {
-  const response = await fetch(`${API_URL}/medications/${id}/`, {
+  await fetch(`${API_URL}/medications/${id}/`, {
     method: "DELETE",
   });
-  if (!response.ok) throw new Error("Failed to delete medication");
-  return response.json();
 }
