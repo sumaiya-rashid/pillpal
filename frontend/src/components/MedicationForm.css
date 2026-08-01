@@ -1,24 +1,124 @@
-.App {
-  max-width: 700px;
-  margin: auto;
-  padding: 30px;
+.med-form {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:18px;
+
 }
+
+
+
+.field {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:7px;
+
+}
+
+
+
+label {
+
+  font-size:14px;
+
+  font-weight:600;
+
+  color:#333333;
+
+}
+
+
 
 input,
 textarea {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
+
+  width:100%;
+
+  box-sizing:border-box;
+
+  padding:13px 15px;
+
+  border-radius:14px;
+
+  border:1px solid #dfe3f7;
+
+  background:#F5F5F5;
+
+  font-family:inherit;
+
+  font-size:15px;
+
 }
+
+
+
+input:focus,
+textarea:focus {
+
+  outline:none;
+
+  border-color:#9aaeff;
+
+  box-shadow:
+  0 0 0 4px rgba(154,174,255,.18);
+
+}
+
+
+
+textarea {
+
+  min-height:90px;
+
+  resize:none;
+
+}
+
+
+
+.date-row {
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:15px;
+
+}
+
+
 
 button {
-  padding: 10px 20px;
-  cursor: pointer;
+
+  margin-top:5px;
+
+  background:#FF6F91;
+
+  color:white;
+
+  border:none;
+
+  padding:14px;
+
+  border-radius:16px;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
 }
 
-.med-card {
-  padding: 15px;
-  margin-top: 20px;
-  border-radius: 10px;
-  border: 1px solid lightgray;
+
+
+button:hover {
+
+  background:#FF6F91;
+
 }

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./MedicationForm.css";
 
 function MedicationForm({ onAdd }) {
+
   const [name, setName] = useState("");
   const [dosage, setDosage] = useState("");
   const [time, setTime] = useState("");
@@ -9,8 +10,11 @@ function MedicationForm({ onAdd }) {
   const [endDate, setEndDate] = useState("");
   const [notes, setNotes] = useState("");
 
+
   const handleSubmit = (e) => {
+
     e.preventDefault();
+
 
     if (
       !name ||
@@ -23,6 +27,7 @@ function MedicationForm({ onAdd }) {
       return;
     }
 
+
     onAdd({
       name,
       dosage,
@@ -32,61 +37,138 @@ function MedicationForm({ onAdd }) {
       notes,
     });
 
+
     setName("");
     setDosage("");
     setTime("");
     setStartDate("");
     setEndDate("");
     setNotes("");
+
   };
 
+
   return (
-    <form onSubmit={handleSubmit}>
 
-      <input
-        type="text"
-        placeholder="Medication Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
+    <form onSubmit={handleSubmit} className="med-form">
 
-      <input
-        type="text"
-        placeholder="Dosage"
-        value={dosage}
-        onChange={(e) => setDosage(e.target.value)}
-      />
 
-      <input
-        type="time"
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-      />
+      <div className="field">
 
-      <input
-        type="date"
-        value={startDate}
-        onChange={(e) => setStartDate(e.target.value)}
-      />
+        <label>
+          💊 Medication Name
+        </label>
 
-      <input
-        type="date"
-        value={endDate}
-        onChange={(e) => setEndDate(e.target.value)}
-      />
+        <input
+          type="text"
+          placeholder="Example: Vitamin D"
+          value={name}
+          onChange={(e)=>setName(e.target.value)}
+        />
 
-      <textarea
-        placeholder="Notes (Optional)"
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-      />
+      </div>
+
+
+
+      <div className="field">
+
+        <label>
+          ✨ Dosage
+        </label>
+
+        <input
+          type="text"
+          placeholder="Example: 500 mg"
+          value={dosage}
+          onChange={(e)=>setDosage(e.target.value)}
+        />
+
+      </div>
+
+
+
+      <div className="field">
+
+        <label>
+          ⏰ Reminder Time
+        </label>
+
+        <input
+          type="time"
+          value={time}
+          onChange={(e)=>setTime(e.target.value)}
+        />
+
+      </div>
+
+
+
+      <div className="date-row">
+
+        <div className="field">
+
+          <label>
+            🌱 Start Date
+          </label>
+
+          <input
+            type="date"
+            value={startDate}
+            onChange={(e)=>setStartDate(e.target.value)}
+          />
+
+        </div>
+
+
+
+        <div className="field">
+
+          <label>
+            🌸 End Date
+          </label>
+
+          <input
+            type="date"
+            value={endDate}
+            onChange={(e)=>setEndDate(e.target.value)}
+          />
+
+        </div>
+
+
+      </div>
+
+
+
+      <div className="field">
+
+        <label>
+          📝 Notes
+        </label>
+
+
+        <textarea
+          placeholder="Anything important..."
+          value={notes}
+          onChange={(e)=>setNotes(e.target.value)}
+        />
+
+
+      </div>
+
+
 
       <button type="submit">
-        Add Medication
+
+        Add Medication 
+
       </button>
 
+
     </form>
+
   );
+
 }
 
 export default MedicationForm;

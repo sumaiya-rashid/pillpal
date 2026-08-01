@@ -8,10 +8,13 @@ import {
   getMedications,
   addMedication,
   deleteMedication,
+  updateMedication,
 } from "./api";
 
 function App() {
   const [medications, setMedications] = useState([]);
+  const [editingMedication, setEditingMedication] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     fetchMedications();
@@ -48,20 +51,65 @@ function App() {
     }
   };
 
-  return (
-    <div className="App">
-      <h1>💊 PillPal</h1>
+    return (
+      <div className="app-container">
 
-      <p>Never miss a dose again.</p>
+        <header className="header">
+          <h1>PillPal</h1>
+          <p>Your daily wellness companion</p>
+        </header>
 
-      <MedicationForm onAdd={handleAdd} />
 
-      <MedicationList
-        medications={medications}
-        onDelete={handleDelete}
-      />
-    </div>
-  );
-}
+        <section className="welcome-card">
 
+          <div>
+            <h2>Good to see you ✨</h2>
+            <p>
+              Stay consistent with your medication routine.
+            </p>
+          </div>
+
+          <div className="progress-circle">
+            💊
+          </div>
+
+        </section>
+
+
+        <main className="main-content">
+
+          <section className="form-section">
+
+            <h2>
+              Add New Medication
+            </h2>
+
+            <MedicationForm 
+              onAdd={handleAdd}
+            />
+
+          </section>
+
+
+
+          <section className="list-section">
+
+            <h2>
+              My Medications 🌷
+            </h2>
+
+            <MedicationList
+              medications={medications}
+              onDelete={handleDelete}
+            />
+
+          </section>
+
+
+        </main>
+
+
+      </div>
+    );
+}   
 export default App;
